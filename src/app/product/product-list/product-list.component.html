@@ -1,1 +1,7 @@
-<p>product-list works!</p>
+<div>
+        <div *ngFor="let product of products">
+            Name : {{product.name}}<br>
+            Price : {{product.price}}<br>
+            <img src="{{product.img_url}}">
+        </div>
+</div>
