@@ -1,7 +1,25 @@
-<div *ngFor="let product of products">
-    <mat-card class="product-card">
-    <img mat-card-image src="assets/images/{{product.image_url}}" >
-        <mat-card-title>{{product.name}}</mat-card-title>
-        <mat-card-subtitle>{{product.price | currency:'USD'}}</mat-card-subtitle>
-    </mat-card>
+<div class="container">
+    <h2>Our latest collection</h2>
+
+    <mat-form-field>
+        <input matInput (keyup)="applyFilter($event)" placeholder="search product">
+    </mat-form-field>
+
+    <mat-form-field class="ms-3">
+        <mat-select (selectionChange)="sortProduct($event.value)" placeholder="sort">
+            <mat-option value="priceLowHigh">Low-High</mat-option>
+            <mat-option value="priceHighLow">High-Low</mat-option>
+        </mat-select>
+    </mat-form-field>
+    <div class="d-flex align-content-start justify-content-around flex-wrap">
+        <div class="m-3" *ngFor="let product of filteredProducts">
+            <mat-card class="product-card mb-2">
+                <img mat-card-image src="assets/images/{{product.image_url}}" >
+                <mat-card-title>{{product.name}}</mat-card-title>
+                <mat-card-subtitle>{{product.price | currency:'USD'}}</mat-card-subtitle>
+                <button (click)="addToCart(product)" mat-raised-button class="accent">Add to cart</button>
+            </mat-card>
+        </div>
+    </div>
+
 </div>
